@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniScape — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300&family=Shippori+Mincho:wght@400;500&family=Bebas+Neue&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070d;
+  --bg2:#0d0d18;
+  --pink:#e8377a;
+  --pink2:#ff6fa8;
+  --pink-dim:#8a1f45;
+  --white:#f0eef6;
+  --muted:rgba(240,238,246,0.4);
+  --line:rgba(232,55,122,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Space Mono',monospace;font-weight:400;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(232,55,122,0.012) 4px);pointer-events:none;z-index:9997;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(7,7,13,0.98),transparent);border-bottom:1px solid var(--line);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.2em;color:var(--pink2);}
+.nav-sub{font-size:8px;letter-spacing:0.35em;color:var(--muted);text-transform:uppercase;}
+
+/* HEADER */
+.page-header{
+  padding:140px 40px 70px;
+  text-align:center;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 100% at 50% 50%,black 20%,transparent 100%);
+}
+.page-header-inner{position:relative;z-index:2;}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,88px);letter-spacing:0.15em;color:var(--white);line-height:1;margin-bottom:10px;}
+.page-title span{color:var(--pink2);}
+.page-sub{font-size:9px;letter-spacing:0.5em;color:var(--muted);text-transform:uppercase;}
+
+/* SECTION LABEL */
+.section-label{
+  padding:48px 40px 24px;
+  display:flex;align-items:center;gap:20px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--line);}
+.section-label-text{font-size:9px;letter-spacing:0.5em;color:var(--pink);text-transform:uppercase;white-space:nowrap;}
+
+/* WORKS GRID */
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:1px;background:rgba(232,55,122,0.1);padding:1px;}
+.work-card{background:var(--bg2);position:relative;overflow:hidden;cursor:pointer;}
+.work-card-inner{position:relative;width:100%;padding-bottom:62.5%;}
+.work-iframe-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.work-iframe-wrap iframe{width:100%;height:100%;border:none;pointer-events:none;}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,13,0.92) 0%,rgba(7,7,13,0.15) 55%,transparent 100%);z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:background 0.4s;}
+.work-card:hover .work-overlay{background:linear-gradient(to top,rgba(7,7,13,0.7) 0%,rgba(7,7,13,0.05) 55%,transparent 100%);}
+.work-card:hover::after{content:'';position:absolute;inset:0;border:1px solid rgba(232,55,122,0.45);z-index:3;pointer-events:none;}
+.work-tag{font-size:8px;letter-spacing:0.4em;color:var(--pink);text-transform:uppercase;margin-bottom:5px;}
+.work-title{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:400;color:var(--white);line-height:1.4;margin-bottom:10px;}
+.work-btn{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:0.3em;color:var(--pink2);background:none;border:none;border-bottom:1px solid rgba(232,55,122,0.25);padding-bottom:2px;cursor:pointer;text-transform:uppercase;transition:color 0.2s,border-color 0.2s;}
+.work-btn:hover{color:#fff;border-color:#fff;}
+.work-btn::after{content:'→';}
+.work-featured{grid-column:1/-1;}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(232,55,122,0.1);padding:1px;}
+.process-step{background:var(--bg);padding:40px 32px;position:relative;}
+.process-step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--pink),transparent);}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:64px;letter-spacing:0.05em;color:rgba(232,55,122,0.08);line-height:1;margin-bottom:16px;}
+.step-title{font-family:'Shippori Mincho',serif;font-size:16px;font-weight:500;color:var(--pink2);margin-bottom:10px;}
+.step-body{font-size:10px;letter-spacing:0.06em;line-height:2;color:var(--muted);}
+
+/* FOOTER */
+footer{padding:36px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.2em;color:var(--pink-dim);}
+.footer-copy{font-size:8px;letter-spacing:0.3em;color:rgba(240,238,246,0.18);}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,4,10,0.97);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;}
+.modal-backdrop.open{display:flex;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1200px;margin-bottom:14px;padding:0 4px;}
+.modal-title{font-family:'Shippori Mincho',serif;font-size:18px;font-weight:400;color:var(--pink2);}
+.modal-close{font-size:9px;letter-spacing:0.3em;color:var(--muted);cursor:pointer;background:none;border:none;text-transform:uppercase;padding:6px 12px;transition:color 0.2s;}
+.modal-close:hover{color:var(--pink);}
+.modal-frame-wrap{width:100%;max-width:1200px;position:relative;padding-bottom:min(66.7%,80vh);height:0;border:1px solid rgba(232,55,122,0.2);}
+.modal-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.modal-hint{margin-top:10px;font-size:8px;letter-spacing:0.35em;color:rgba(232,55,122,0.35);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+
+/* タブレット (〜768px) */
+@media (max-width: 768px) {
+  nav{padding:14px 20px;}
+  .nav-sub{display:none;}
+
+  .page-header{padding:110px 20px 52px;}
+
+  .section-label{padding:36px 20px 18px;}
+
+  /* 2カラム → 1カラム */
+  .works-grid{grid-template-columns:1fr;}
+  .work-featured{grid-column:1;}
+  .work-card-inner{padding-bottom:56.25%;} /* 16:9 */
+  .work-overlay{padding:16px;}
+  .work-title{font-size:15px;}
+
+  /* プロセス 4列 → 2列 */
+  .process-grid{grid-template-columns:repeat(2,1fr);}
+  #process{padding-bottom:48px;}
+  .process-step{padding:28px 22px;}
+  .step-num{font-size:48px;margin-bottom:10px;}
+  .step-title{font-size:14px;}
+  .step-body{font-size:9px;}
+
+  footer{padding:28px 20px;}
+
+  /* モーダル */
+  .modal-backdrop{padding:12px;}
+  .modal-header{margin-bottom:10px;}
+  .modal-title{font-size:14px;}
+  .modal-frame-wrap{padding-bottom:min(56.25%,70vh);}
+  .modal-hint{font-size:7px;}
+}
+
+/* スマートフォン (〜480px) */
+@media (max-width: 480px) {
+  .page-header{padding:100px 16px 44px;}
+
+  .section-label{padding:28px 16px 14px;}
+
+  .work-overlay{padding:12px;}
+  .work-tag{font-size:7px;letter-spacing:0.3em;}
+  .work-title{font-size:14px;margin-bottom:8px;}
+  .work-btn{font-size:8px;}
+
+  /* プロセス → 1列 */
+  .process-grid{grid-template-columns:1fr;}
+  .process-step{padding:24px 20px;}
+
+  footer{padding:24px 16px;flex-direction:column;align-items:flex-start;gap:6px;}
+
+  .modal-backdrop{padding:8px;}
+  .modal-header{margin-bottom:8px;}
+  .modal-title{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 80px);}
+  .modal-hint{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AniScape</div>
+  <div class="nav-sub">AI Anime Background Art // Portfolio</div>
+</nav>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <h1 class="page-title">Ani<span>Scape</span></h1>
+    <p class="page-sub">AI Anime Background Art // Private Portfolio</p>
+  </div>
+</header>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label reveal">
+    <span class="section-label-text">01 — Works</span>
+  </div>
+
+  <div class="works-grid">
+
+    <div class="work-card work-featured reveal" onclick="openModal('three_way_slider.html','城砦と渓谷 — 線画 → カラーラフ → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="three_way_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">3-Stage Process</p>
+          <h3 class="work-title">城砦と渓谷<br>線画 → カラーラフ → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card work-featured reveal" onclick="openModal('chapel_three_slider.html','礼拝堂 — 3D構図 → 着色ラフ → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="chapel_three_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">3-Stage Process</p>
+          <h3 class="work-title">礼拝堂<br>3D構図 → 着色ラフ → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('corridor_slider.html','回廊 — 設定画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="corridor_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Interior · Gothic</p>
+          <h3 class="work-title">回廊<br>設定画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('hall_slider.html','大広間 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="hall_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Interior · Fantasy Hall</p>
+          <h3 class="work-title">大広間<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('canyon_slider.html','大渓谷と城 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="canyon_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Landscape</p>
+          <h3 class="work-title">大渓谷と城<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('castle_slider.html','崖上の城砦 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="castle_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Castle</p>
+          <h3 class="work-title">崖上の城砦<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('castle2_slider.html','王城 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="castle2_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Castle</p>
+          <h3 class="work-title">王城<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('building_slider.html','都市建築 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="building_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Urban</p>
+          <h3 class="work-title">都市建築<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('city_slider.html','廃墟都市 — 3Dレイアウト → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="city_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Aerial · Ruins</p>
+          <h3 class="work-title">廃墟都市<br>3Dレイアウト → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('ruins_slider.html','円形祭壇遺跡 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="ruins_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Ancient</p>
+          <h3 class="work-title">円形祭壇遺跡<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('forest_slider.html','森の小道 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="forest_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Nature</p>
+          <h3 class="work-title">森の小道<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('fountain_slider.html','円形広場と噴水 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="fountain_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Exterior · Plaza</p>
+          <h3 class="work-title">円形広場と噴水<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('stairs_slider.html','地下への階段 — 線画 → 清書')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="stairs_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Interior · Urban</p>
+          <h3 class="work-title">地下への階段<br>線画 → 清書</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" onclick="openModal('rock_slider.html','岩石モデル — 3D → アニメ塗り')">
+      <div class="work-card-inner">
+        <div class="work-iframe-wrap"><iframe src="rock_slider.html" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="work-overlay">
+          <p class="work-tag">Prop · Stone Asset</p>
+          <h3 class="work-title">岩石モデル<br>3D → アニメ塗り</h3>
+          <button class="work-btn">スライダーを開く</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-bottom:80px;background:var(--bg2);">
+  <div class="section-label reveal">
+    <span class="section-label-text">02 — Workflow</span>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">レイアウト入稿</h3>
+      <p class="step-body">線画・3Dモデル・スケッチなど、あらゆる形式の構図情報を受け付けます。構図・パース・カメラアングルをそのまま継承します。</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-title">AI生成 + 構図補正</h3>
+      <p class="step-body">AIが背景美術を生成後、ホモグラフィ補正により線画との構図を100%一致させます。フォールバック機能で安定した品質を保証します。</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-title">色調・スタイル調整</h3>
+      <p class="step-body">ベンチマーク画像を基準にLAB色空間で色調を統一。アニメ背景美術スタイルに最適化します。</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <h3 class="step-title">4K出力</h3>
+      <p class="step-body">最終的に2倍アップスケールで出力。プロダクション対応の高解像度ファイルをお届けします。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">AniScape</div>
+  <div class="footer-copy">Private Portfolio // Confidential</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="modal-header">
+    <span class="modal-title" id="modal-title"></span>
+    <button class="modal-close" onclick="closeModal()">✕ Close</button>
+  </div>
+  <div class="modal-frame-wrap">
+    <iframe id="modal-iframe" src="" allowfullscreen></iframe>
+  </div>
+  <p class="modal-hint">← スライダーを左右にドラッグ →</p>
+</div>
+
+<script>
+if (sessionStorage.getItem('aniscape_auth') !== '1') { location.replace('gate.html'); }
+
+function openModal(src, title) {
+  document.getElementById('modal-iframe').src = src;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal')) return;
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-iframe').src = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); obs.unobserve(el.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.06 + 's';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
